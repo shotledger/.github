@@ -75,8 +75,8 @@ rulesets:
       - type: deletion
       - type: update
 
-# safe-settings deletes any environment not listed here, so both existing ones
-# are declared. A required reviewer needs the repo public on the free plan.
+# safe-settings deletes any environment not listed here, so every one is
+# declared. A required reviewer needs the repo public on the free plan.
 environments:
   # The approval gate in release.yml's `build` job. Self-review is allowed: the
   # maintainer who dispatches a release is normally the one who approves it.
@@ -96,6 +96,16 @@ environments:
   - name: github-pages
     wait_timer: 0
     deployment_branch_policy: ~
+
+  # Holds the private key of the App that commits a regenerated licenses.json
+  # to Renovate's branches (renovate-derived-files.yml). Only renovate/*
+  # branches get the key; no reviewer, since Renovate's push starts the job.
+  - name: renovate-derived-files
+    wait_timer: 0
+    deployment_branch_policy:
+      protected_branches: false
+      custom_branch_policies:
+        - renovate/*
 
 # Generated from shotledger/shotledger's live labels on 2026-10-14, all of them.
 # Referenced by the issue templates, Renovate and hand triage; GitHub issue
